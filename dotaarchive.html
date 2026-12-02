@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DOTA ARCHIVE</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101113;color:#f4f0e9;font:16px Arial,sans-serif}
+header{padding:20px 7%;border-bottom:1px solid #343434;display:flex;justify-content:space-between;align-items:center;background:#151515}
+.logo{font-size:24px;font-weight:900;letter-spacing:2px}.logo span,h1 span{color:#bd4036}
+nav a{color:#ddd;text-decoration:none;margin-left:20px;font-size:13px}
+.hero{padding:100px 7%;background:radial-gradient(circle at 80% 45%,#68251f 0,transparent 35%),linear-gradient(110deg,#111,#211514);min-height:440px}
+small{color:#d6a65e;letter-spacing:3px;text-transform:uppercase;font-weight:bold}
+h1{font-size:clamp(48px,8vw,88px);line-height:.98;margin:18px 0;font-weight:900}
+p{color:#bbb;line-height:1.7;max-width:620px}
+.btn{display:inline-block;margin-top:18px;padding:14px 20px;background:#b33a32;color:white;text-decoration:none;font-weight:bold}
+section{padding:65px 7%}h2{font-size:36px;text-transform:uppercase;margin:8px 0 25px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.card{background:#1b1d20;border:1px solid #363636;padding:22px;min-height:125px}
+.card b{font-size:24px}.card small{display:block;margin-bottom:12px;font-size:10px}
+input,select{background:#1b1d20;color:white;border:1px solid #444;padding:13px;margin:0 8px 18px 0}
+footer{padding:25px 7%;border-top:1px solid #333;color:#888;font-size:12px}
+@media(max-width:600px){header{display:block}nav{margin-top:15px}nav a{margin:0 12px 0 0}.hero{padding-top:70px}}
+</style></head><body>
+<header><div class="logo">DOTA <span>ARCHIVE</span></div><nav><a href="#heroes">Герои</a><a href="#roles">Позиции</a><a href="#builds">Сборки</a></nav></header>
+<div class="hero"><small>THE BATTLEFIELD IS YOURS</small><h1>ТВОЯ ИГРА.<br><span>ТВОЯ</span> СТРАТЕГИЯ.</h1><p>Фанатский Dota 2 сайт: изучай героев, игровые позиции и идеи для сборок. Подготовься к следующему матчу!</p><a class="btn" href="#heroes">СМОТРЕТЬ ГЕРОЕВ</a></div>
+<section id="heroes"><small>CHOOSE YOUR HERO</small><h2>Герои Dota 2</h2><input id="q" placeholder="Поиск героя..."><select id="role"><option value="all">Все роли</option><option>Керри</option><option>Мид</option><option>Оффлейн</option><option>Поддержка</option></select><div class="cards" id="list">
+<div class="card" data-role="Оффлейн"><small>Оффлейн</small><b>Axe</b><p>Инициатор и танк</p></div><div class="card" data-role="Поддержка"><small>Поддержка</small><b>Pudge</b><p>Контроль и ганки</p></div><div class="card" data-role="Мид"><small>Мид</small><b>Invoker</b><p>Магия и комбинации</p></div><div class="card" data-role="Керри"><small>Керри</small><b>Phantom Assassin</b><p>Критический урон</p></div><div class="card" data-role="Керри"><small>Керри</small><b>Juggernaut</b><p>Урон и выживаемость</p></div><div class="card" data-role="Мид"><small>Мид</small><b>Storm Spirit</b><p>Мобильность</p></div><div class="card" data-role="Оффлейн"><small>Оффлейн</small><b>Legion Commander</b><p>Дуэли и инициация</p></div><div class="card" data-role="Поддержка"><small>Поддержка</small><b>Crystal Maiden</b><p>Замедление и контроль</p></div>
+</div></section>
+<section id="roles"><small>TEAMPLAY</small><h2>Пять позиций</h2><div class="cards"><div class="card"><b>01 Carry</b><p>Фарм и главный урон в поздней игре.</p></div><div class="card"><b>02 Mid</b><p>Контроль центра карты и темп.</p></div><div class="card"><b>03 Offlane</b><p>Инициация и создание пространства.</p></div><div class="card"><b>04 Support</b><p>Ротации и помощь команде.</p></div><div class="card"><b>05 Hard Support</b><p>Защита керри и обзор карты.</p></div></div></section>
+<section id="builds"><small>PREPARE FOR BATTLE</small><h2>Идеи сборок</h2><div class="cards"><div class="card"><small>OFFLANE</small><b>Axe</b><p>Blink Dagger · Blade Mail · BKB · Heart</p></div><div class="card"><small>CARRY</small><b>Phantom Assassin</b><p>Battle Fury · Desolator · BKB · Satanic</p></div><div class="card"><small>MID</small><b>Storm Spirit</b><p>Witch Blade · Kaya · Orchid · Shiva's Guard</p></div></div></section>
+<footer>DOTA ARCHIVE — неофициальный фанатский проект. Dota 2 является товарным знаком Valve Corporation.</footer>
+<script>
+const q=document.getElementById('q'),r=document.getElementById('role');
+function filter(){document.querySelectorAll('#list .card').forEach(c=>{let ok=c.innerText.toLowerCase().includes(q.value.toLowerCase())&&(r.value==='all'||c.dataset.role===r.value);c.style.display=ok?'block':'none'})}
+q.addEventListener('input',filter);r.addEventListener('change',filter);
+</script></body></html>

@@ -1,0 +1,16 @@
+*{box-sizing:border-box}body{margin:0;background:#101113;color:#f4f0e9;font:16px Arial,sans-serif}
+header{padding:20px 7%;border-bottom:1px solid #343434;display:flex;justify-content:space-between;align-items:center;background:#151515}
+.logo{font-size:24px;font-weight:900;letter-spacing:2px}.logo span,h1 span{color:#bd4036}
+nav a{color:#ddd;text-decoration:none;margin-left:20px;font-size:13px}
+.hero{padding:100px 7%;background:radial-gradient(circle at 80% 45%,#68251f 0,transparent 35%),linear-gradient(110deg,#111,#211514);min-height:440px}
+small{color:#d6a65e;letter-spacing:3px;text-transform:uppercase;font-weight:bold}
+h1{font-size:clamp(48px,8vw,88px);line-height:.98;margin:18px 0;font-weight:900}
+p{color:#bbb;line-height:1.7;max-width:620px}
+.btn{display:inline-block;margin-top:18px;padding:14px 20px;background:#b33a32;color:white;text-decoration:none;font-weight:bold}
+section{padding:65px 7%}h2{font-size:36px;text-transform:uppercase;margin:8px 0 25px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.card{background:#1b1d20;border:1px solid #363636;padding:22px;min-height:125px}
+.card b{font-size:24px}.card small{display:block;margin-bottom:12px;font-size:10px}
+input,select{background:#1b1d20;color:white;border:1px solid #444;padding:13px;margin:0 8px 18px 0}
+footer{padding:25px 7%;border-top:1px solid #333;color:#888;font-size:12px}
+@media(max-width:600px){header{display:block}nav{margin-top:15px}nav a{margin:0 12px 0 0}.hero{padding-top:70px}}
